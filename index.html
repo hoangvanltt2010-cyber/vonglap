@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Phòng thí nghiệm vòng lặp – Theo dấu k và S | Tin học 10</title>
+  <style>
+    /* MÀU GIAO DIỆN: giáo viên có thể chỉnh tại đây. */
+    :root {
+      --navy:#142B49; --blue:#2563EB; --green:#15803D; --orange:#C2410C;
+      --bg:#f2f6fc; --white:#fff; --ink:#1d314b; --muted:#52657c;
+      --line:#dce5f1; --blue-soft:#eaf1ff; --green-soft:#eaf7ee;
+      --orange-soft:#fff1e7; --shadow:0 14px 40px rgba(16,41,75,.07);
+    }
+    * {box-sizing:border-box}
+    html {scroll-behavior:smooth}
+    body {margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.48}
+    button,input {font:inherit}
+    button {cursor:pointer}
+    button:disabled {cursor:not-allowed;opacity:.47}
+    button:focus-visible,input:focus-visible,.select-card:focus-within {outline:3px solid #81a9ff;outline-offset:3px}
+    .shell {width:min(1500px,calc(100% - 52px));margin:0 auto}
+    header {background:var(--navy);color:white;padding:17px 0 15px}
+    .head-inner {display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand {display:flex;gap:13px;align-items:center}
+    .brand-mark {width:51px;height:51px;display:grid;place-items:center;border:1px solid #7290bb;background:#24476d;border-radius:15px;font-size:27px}
+    .brand-title {font-size:22px;font-weight:850;letter-spacing:.15px;line-height:1.2}
+    .brand-sub {font-size:15px;color:#cad8ec;margin-top:3px}
+    .top-right {display:flex;align-items:center;gap:16px}
+    .top-step {border:1px solid #7796c1;border-radius:13px;padding:9px 16px;color:#f4f7fc;font-weight:650;font-size:15px;white-space:nowrap}
+    .motion-toggle {border:1px solid #7796c1;border-radius:11px;color:#f7faff;background:transparent;padding:10px 13px;font-size:14px;font-weight:650}
+    .progress {display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:14px}
+    .pitem {height:6px;background:#466588;border-radius:99px}
+    .pitem.past {background:#65b9ff}.pitem.now {background:#86e5c0}
+    main {padding:31px 0 42px;min-height:calc(100vh - 142px)}
+    .card {background:var(--white);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+    .pad {padding:28px 30px}
+    .section-head {display:flex;align-items:start;justify-content:space-between;gap:20px;margin-bottom:20px}
+    .eyebrow {font-size:14px;font-weight:800;color:var(--blue);letter-spacing:.12em;text-transform:uppercase}
+    h1,h2,h3,p {margin-top:0}
+    h1 {font-size:clamp(31px,4vw,56px);line-height:1.09;color:var(--navy);letter-spacing:-.03em;margin-bottom:18px}
+    h2 {font-size:clamp(25px,2.6vw,34px);line-height:1.2;color:var(--navy);margin:4px 0 9px}
+    h3 {font-size:21px;color:var(--navy);margin-bottom:12px}
+    p {margin-bottom:12px}
+    .muted {color:var(--muted)}
+    .lead {font-size:21px;line-height:1.5;color:#40556d}
+    .btn {display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 21px;min-height:54px;border:2px solid transparent;border-radius:13px;font-size:18px;font-weight:750;transition:background .15s,transform .15s,border-color .15s;line-height:1.2}
+    .btn:not(:disabled):active {transform:translateY(1px)}
+    .btn-primary {color:#fff;background:var(--blue)}.btn-primary:hover:not(:disabled) {background:#174bbc}
+    .btn-secondary {color:var(--navy);background:#fff;border-color:#c7d5e7}.btn-secondary:hover:not(:disabled) {background:#edf4ff}
+    .btn-quiet {color:#244f8c;background:#eaf1ff}.btn-quiet:hover:not(:disabled) {background:#dceaff}
+    .btn-good {color:#fff;background:var(--green)}.btn-good:hover:not(:disabled) {background:#096b2e}
+    .actions {display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:22px}
+    .actions.right {justify-content:flex-end}
+    .pill {display:inline-flex;align-items:center;padding:6px 11px;background:var(--blue-soft);color:#1b50b5;border:1px solid #c9dcff;border-radius:999px;font-size:15px;font-weight:750}
+    .hero {min-height:595px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:28px;padding:52px 56px;background:linear-gradient(110deg,#fff 0%,#fff 58%,#eef5ff 100%);overflow:hidden}
+    .hero-badge {display:inline-flex;padding:9px 16px;background:var(--blue-soft);border:1px solid #bed3ff;border-radius:99px;color:#1652c5;font-weight:800;font-size:14px;letter-spacing:.08em;margin-bottom:25px}
+    .hero-art {background:var(--navy);color:#e8f0ff;padding:25px;border-radius:25px;box-shadow:0 25px 60px #112d5336;position:relative;transform:rotate(1deg)}
+    .terminal-top {display:flex;align-items:center;gap:7px;margin-bottom:20px;color:#a8bfdc;font-size:15px}
+    .dot {width:10px;height:10px;border-radius:50%;background:#e5a59f}.dot:nth-child(2){background:#e6cf8d}.dot:nth-child(3){background:#88d3b2}
+    .terminal-line {font-family:Consolas,"Courier New",monospace;font-size:clamp(20px,2.1vw,30px);line-height:1.8;white-space:pre}
+    .green-text {color:#8fe0b4}.blue-text {color:#a9d2ff}.orange-text {color:#ffcb97}
+    .hero-numbers {display:flex;gap:10px;margin-top:22px;align-items:center;flex-wrap:wrap}
+    .hero-number {padding:10px 14px;border-radius:11px;border:1px solid #547aab;color:#fff;font-weight:800}
+    .hero-number.last {border-style:dashed;opacity:.55}
+    .hero-note {font-size:16px;color:#bbd1ef;margin:16px 0 0}
+    .codebox {background:#102a48;color:#e7f2ff;border-radius:16px;overflow:hidden}
+    .code-head {padding:13px 18px;background:#203f60;color:#bfcfe4;font-weight:800;font-size:14px;letter-spacing:.04em;display:flex;justify-content:space-between}
+    .code-body {padding:19px 14px}
+    .code-line {font-family:Consolas,"Courier New",monospace;font-size:clamp(19px,1.7vw,25px);white-space:pre;display:block;padding:6px 10px;border-radius:8px;line-height:1.55}
+    .code-line.active {background:#2d5278;box-shadow:inset 4px 0 #70caff}
+    .code-n {display:inline-block;width:28px;color:#7995b3;font-size:15px;user-select:none}
+    .code-key {color:#93bcff}.code-fn {color:#94e9b7}.code-val {color:#ffcc9c}
+    .task-grid {display:grid;grid-template-columns:.92fr 1.08fr;gap:22px}
+    .question {padding:18px 20px;border:1px solid var(--line);border-radius:15px;background:#fbfdff;margin-bottom:15px}
+    .question-label {display:block;font-size:19px;font-weight:760;margin-bottom:11px;color:var(--navy)}
+    .input {width:100%;height:54px;border:2px solid #c8d6e8;border-radius:12px;background:#fff;padding:10px 15px;color:var(--ink);min-width:0}
+    .input.small {width:125px;max-width:100%}
+    .options {display:grid;gap:9px}
+    .select-card {display:flex;gap:12px;align-items:center;background:#fff;border:2px solid #d7e2f0;border-radius:12px;padding:12px 15px;cursor:pointer;font-size:18px;font-weight:650;min-height:54px}
+    .select-card:has(input:checked) {border-color:var(--blue);background:var(--blue-soft)}
+    .select-card input {width:20px;height:20px;accent-color:var(--blue);flex-shrink:0}
+    .select-card:hover {border-color:#83a5e4}
+    .feedback {padding:13px 16px;border-radius:12px;border:1px solid #c9d9ed;background:#f1f6ff;color:#244f7c;font-weight:650;line-height:1.45;margin-top:17px}
+    .feedback.good {background:var(--green-soft);border-color:#a8dbb8;color:#0e6430}
+    .feedback.warn {background:var(--orange-soft);border-color:#ffd2aa;color:#8f3916}
+    .feedback:empty {display:none}
+    .sim-grid {display:grid;grid-template-columns:42fr 58fr;gap:20px}
+    .sim-side {min-width:0}
+    .sim-card {padding:19px 20px}
+    .sim-title {font-size:15px;font-weight:850;letter-spacing:.06em;color:#58718e;margin:0 0 12px}
+    .value-range {display:flex;gap:9px;flex-wrap:wrap;margin:14px 0 4px}
+    .number-tile {min-width:54px;min-height:62px;padding:6px 10px;display:flex;flex-direction:column;justify-content:center;align-items:center;border:2px solid #cbd9ea;border-radius:12px;background:#f9fbfe;font-size:22px;font-weight:850;line-height:1.15;color:#425671}
+    .number-tile small {font-size:11px;font-weight:700;white-space:nowrap;margin-top:4px;color:#667a93}
+    .number-tile.done {background:#eaf5ff;border-color:#87b7f0;color:#194aa9}
+    .number-tile.current {background:#2563eb;color:white;border-color:#1347c0;box-shadow:0 6px 15px #275bc536;transform:translateY(-3px)}
+    .number-tile.current small {color:#e0eeff}
+    .number-tile.excluded {background:var(--orange-soft);border:2px dashed #efb088;color:var(--orange);text-decoration:line-through}
+    .number-tile.excluded small {color:var(--orange);text-decoration:none}
+    .vars {display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:14px}
+    .var-box {padding:16px 19px;border:2px solid #c4d6ef;border-radius:15px;background:#f4f8ff}
+    .var-box.sum {border-color:#acdcc1;background:#effaf2}
+    .var-name {font-size:17px;font-weight:760;color:#3461a6}
+    .var-box.sum .var-name {color:var(--green)}
+    .var-number {font-size:clamp(35px,4vw,56px);line-height:1.2;font-weight:850;color:var(--blue)}
+    .var-box.sum .var-number {color:var(--green)}
+    .var-sub {font-size:14px;color:#50637a}
+    .calc-bar {padding:15px 19px;background:#f6f9ff;border-radius:13px;font-family:Consolas,"Courier New",monospace;font-weight:800;font-size:clamp(18px,2vw,24px);color:var(--navy);margin-bottom:15px;min-height:64px}
+    .history {border:1px solid var(--line);border-radius:12px;max-height:268px;overflow:auto;background:#fff}
+    table {width:100%;border-collapse:collapse;font-size:16px}
+    th,td {padding:9px 8px;text-align:center;border-bottom:1px solid #e5edf7;white-space:nowrap}
+    th {background:#eaf1f9;color:#244364;font-size:14px;position:sticky;top:0}
+    tbody tr:last-child td {border-bottom:none}
+    tbody tr:last-child {background:#f1f9ff}
+    .empty-cell {padding:23px;color:#667890;white-space:normal}
+    .status-strip {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0;color:#50647b;font-weight:650}
+    .result-compare {display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+    .compare-card {padding:17px;border:1px solid var(--line);border-radius:14px;background:#fff}
+    .compare-card .meta {font-size:14px;color:#566e85;font-weight:750}
+    .compare-values {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;font-size:17px}
+    .compare-values strong {display:block;color:var(--navy);font-size:21px}
+    .compare-card.wrong {border-color:#f1bda5}.compare-card.right {border-color:#a8d7ba}
+    .lab-params {display:flex;gap:11px;align-items:end;flex-wrap:wrap;margin-top:12px}
+    .field {display:grid;gap:5px}.field label {font-size:15px;font-weight:780;color:#3f5672}
+    .lab-config {background:#f7faff;border:1px solid var(--line);border-radius:14px;padding:17px 20px;margin-bottom:18px}
+    .lab-setup {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .debug-options {display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+    .debug-options .select-card {min-height:84px;justify-content:center}
+    .twocol {display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .compact-tag {font-size:14px;text-transform:uppercase;letter-spacing:.06em;font-weight:850;color:#4772b0}
+    .stat-row {display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+    .stat {border:1px solid #cddbec;background:#f5f9ff;border-radius:11px;padding:12px 16px;font-size:20px;font-weight:800}
+    .summary-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+    .conclusion {display:flex;gap:15px;padding:21px;background:#f9fcff;border:1px solid var(--line);border-radius:15px;align-items:flex-start;font-size:20px}
+    .conclusion-icon {display:grid;place-items:center;background:#e2f5e9;color:#0a7836;font-size:23px;border-radius:50%;width:36px;height:36px;flex:none}
+    .modal-cover {position:fixed;inset:0;background:#07172c99;display:flex;align-items:center;justify-content:center;padding:20px;z-index:10}
+    .modal {width:min(500px,100%);background:white;border-radius:21px;padding:28px;box-shadow:0 20px 60px #06172c44}
+    .screen-enter {animation:fadein .2s ease-out}@keyframes fadein {from{opacity:.6;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+    footer {text-align:center;padding:0 0 26px;color:#708099;font-size:14px}
+    @media(max-width:1080px) {
+      .shell {width:min(100% - 28px,1500px)}.pad {padding:22px}.hero {padding:36px;min-height:520px}
+      .task-grid,.sim-grid {grid-template-columns:1fr 1fr}.number-tile {min-width:46px;min-height:54px}
+      .vars {gap:9px}.result-compare {grid-template-columns:1fr}
+    }
+    @media(max-width:790px) {
+      .head-inner {align-items:flex-start}.brand-title {font-size:18px}.top-right {flex-direction:column;align-items:flex-end;gap:7px}
+      .motion-toggle,.top-step {font-size:12px;padding:8px}
+      .hero,.task-grid,.sim-grid,.twocol,.lab-setup {grid-template-columns:1fr}
+      .hero {min-height:0}.hero-art {transform:none}.debug-options,.summary-grid {grid-template-columns:1fr}
+      .section-head {flex-direction:column}.code-line {font-size:20px}
+    }
+    @media(max-width:520px) {
+      body {font-size:16px}.shell {width:calc(100% - 18px)}.brand-mark {display:none}.brand-title {font-size:16px}.brand-sub {font-size:12px}
+      .head-inner {gap:8px}.top-step {font-size:11px;padding:7px}.motion-toggle {font-size:11px}
+      main {padding-top:16px}.pad {padding:17px}.hero {padding:22px}
+      .btn {font-size:16px;min-height:48px;padding:11px 14px}
+      .actions {gap:8px}.number-tile {min-width:40px;font-size:19px;padding:5px}
+      .vars {grid-template-columns:1fr 1fr}.var-box {padding:12px}
+    }
+    @media(prefers-reduced-motion:reduce) {*,*::before,*::after {animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="shell">
+    <div class="head-inner">
+      <div class="brand"><div class="brand-mark" aria-hidden="true">⌘</div><div><div class="brand-title">PHÒNG THÍ NGHIỆM VÒNG LẶP</div><div class="brand-sub">TIN HỌC 10 – BÀI 20: CÂU LỆNH LẶP FOR</div></div></div>
+      <div class="top-right"><div id="stepIndicator" class="top-step">Sẵn sàng khám phá</div><button id="motionButton" type="button" class="motion-toggle">Giảm chuyển động: Tắt</button></div>
+    </div>
+    <div id="progress" class="progress" aria-label="Tiến trình học tập"></div>
+  </div>
+</header>
+<main class="shell"><div id="app" aria-live="off"></div></main>
+<footer>Học liệu số Tin học 10 · Sử dụng ngoại tuyến · Dự đoán – Quan sát – Giải thích – Vận dụng</footer>
+<div id="modalHost"></div>
+<script>
+'use strict';
+/* PHẦN DỮ LIỆU BÀI HỌC: có thể chỉnh câu hỏi, đáp án và phản hồi ở đây. */
+const QUESTIONS = {
+  predictSequences: [
+    {id:'a', text:'A. 1, 2, 3, 4', values:[1,2,3,4]},
+    {id:'b', text:'B. 1, 2, 3, 4, 5', values:[1,2,3,4,5]},
+    {id:'c', text:'C. 0, 1, 2, 3, 4', values:[0,1,2,3,4]}
+  ],
+  repair: [
+    {id:'a',text:'A. range(1, 4)'}, {id:'b',text:'B. range(1, 6)'}, {id:'c',text:'C. range(0, 5)'}
+  ],
+  review: [{id:'a',text:'A. range(9)'},{id:'b',text:'B. range(10)'},{id:'c',text:'C. range(1, 10)'}]
+};
+const MESSAGES = {
+  missingPrediction:'Em hãy hoàn thành cả ba dự đoán trước khi tiếp tục.',
+  saved:'Đã lưu dự đoán! Bây giờ hãy kiểm chứng.',
+  start:'Chương trình chưa thực hiện lượt lặp nào.',
+  empty:'Vùng giá trị rỗng. Không có lượt lặp nào được thực hiện.',
+  success:'Chính xác! Dự đoán của em trùng với kết quả chương trình.',
+  mismatch:'Dự đoán chưa khớp. Hãy xem lại các lượt lặp trong bảng theo dõi.',
+  wrongFix:'Chưa đúng. Em hãy kiểm tra số đầu tiên và số cuối cùng cần được cộng.',
+  hintFix:'Muốn lấy cả giá trị 5, cận cuối cần lớn hơn 5 một đơn vị.',
+  rightFix:'Chính xác! range(1, 6) duyệt các giá trị từ 1 đến 5.',
+  rightReview:'Chính xác! range(10) tạo 10 giá trị từ 0 đến 9 và tổng S bằng 45.',
+  wrongReview:'Hãy kiểm tra giá trị bắt đầu, cận cuối và số lần cộng.',
+  emptyField:'Em hãy nhập đủ các giá trị cần thiết.',
+  nonInteger:'Hãy nhập một số nguyên hợp lệ.',
+  outOfBounds:'Giá trị tham số phải từ 0 đến 10.'
+};
+const screens = ['home','predict','trace','lab','debug','quiz','complete'];
+const stageNames = ['','Dự đoán','Theo dấu vòng lặp','Thử thay đổi range()','Thám tử lỗi','Củng cố','Kết luận'];
+
+/* MÔ HÌNH VÒNG LẶP: mô phỏng chính xác range một hoặc hai tham số với bước tăng 1. */
+function makeRun(mode,n,start,stop) {
+  const from=mode==='one'?0:start;
+  const to=mode==='one'?n:stop;
+  const values=[];
+  for(let k=from;k<to;k++) values.push(k);
+  return {mode,n,start,stop,from,to,values,index:0,S:0,k:null,history:[],done:values.length===0};
+}
+function stepRun(run) {
+  if(!run || run.done) return false;
+  const k=run.values[run.index];
+  const before=run.S;
+  const after=before+k;
+  run.index++;
+  run.k=k;
+  run.S=after;
+  run.history.push({turn:run.index,k,before,after});
+  if(run.index>=run.values.length) run.done=true;
+  return true;
+}
+function newState(screen='home') {
+  return {
+    screen,
+    motionReduced:false,
+    predict:{count:'',sequence:'',sum:'',message:'',tone:''},
+    trace:makeRun('two',null,1,5),
+    lab:{mode:'two',n:'5',start:'1',stop:'5',predCount:'',predSum:'',validation:'',tone:'',run:null,lastConfig:'',trialPredCount:'',trialPredSum:'',attempted:false,completed:false,compare:false},
+    debug:{choice:'',errors:0,checked:false,run:null,verified:false,message:'',tone:''},
+    quiz:{first:'',second:'',errors:0,passed:false,message:'',tone:''},
+    confirm:null
+  };
+}
+let state=newState();
+let activeTimer=null;
+const appEl=document.getElementById('app');
+const progressEl=document.getElementById('progress');
+const stepEl=document.getElementById('stepIndicator');
+const modalHost=document.getElementById('modalHost');
+const motionBtn=document.getElementById('motionButton');
+
+function cleanTimer(){if(activeTimer!==null){clearInterval(activeTimer);activeTimer=null;}}
+function esc(value){return String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function codeHTML(run,highlight=false){
+  const range=run.mode==='one'?`range(${run.n})`:`range(${run.start}, ${run.stop})`;
+  return `<div class="codebox"><div class="code-head"><span>CHƯƠNG TRÌNH PYTHON</span><span>Python</span></div><div class="code-body">
+     <div class="code-line"><span class="code-n">1</span>S = <span class="code-val">0</span></div>
+     <div class="code-line"><span class="code-n">2</span><span class="code-key">for</span> k <span class="code-key">in</span> <span class="code-fn">${esc(range)}</span>:</div>
+     <div class="code-line${highlight?' active':''}"><span class="code-n">3</span>    S = S + k</div></div></div>`;
+}
+function radioOptions(name,items,selected){return `<div class="options">${items.map(item=>`<label class="select-card"><input type="radio" name="${esc(name)}" value="${esc(item.id)}" ${item.id===selected?'checked':''}><span>${esc(item.text)}</span></label>`).join('')}</div>`;}
+function message(text='',tone='info'){return text?`<div class="feedback ${tone==='good'?'good':tone==='warn'?'warn':''}" role="status">${esc(text)}</div>`:'';}
+function btn(action,text,kind='primary',disabled=false,extra=''){return `<button type="button" class="btn btn-${kind}" data-action="${esc(action)}" ${disabled?'disabled':''} ${extra}>${text}</button>`;}
+function shortCode(){return `<div class="codebox"><div class="code-head"><span>Chương trình tính tổng</span><span>Python</span></div><div class="code-body"><div class="code-line"><span class="code-n">1</span>S = <span class="code-val">0</span></div><div class="code-line"><span class="code-n">2</span><span class="code-key">for</span> k <span class="code-key">in</span> <span class="code-fn">range(1, 5)</span>:</div><div class="code-line"><span class="code-n">3</span>    S = S + k</div></div></div>`;}
+function header(label,title,description){return `<div class="section-head"><div><div class="eyebrow">${esc(label)}</div><h2>${esc(title)}</h2><p class="lead" style="margin:0">${esc(description)}</p></div></div>`;}
+function progressUpdate(){
+  const idx=screens.indexOf(state.screen);
+  stepEl.textContent=idx===0?'Sẵn sàng khám phá':`Bước ${idx}/6 – ${stageNames[idx]}`;
+  progressEl.innerHTML=Array.from({length:6},(_,i)=>`<span class="pitem ${idx>i+1?'past':idx===i+1?'now':''}" title="Bước ${i+1}: ${esc(stageNames[i+1])}"></span>`).join('');
+  motionBtn.textContent=`Giảm chuyển động: ${state.motionReduced?'Bật':'Tắt'}`;
+}
+function homeScreen(){return `<div class="card hero screen-enter"><div><div class="hero-badge">HỌC LIỆU TƯƠNG TÁC · TIN HỌC 10</div><h1>PHÒNG THÍ NGHIỆM<br>VÒNG LẶP</h1><h2 style="color:var(--blue);margin-bottom:22px">THEO DẤU k VÀ S</h2><p class="lead">Điều gì xảy ra bên trong mỗi lượt lặp?</p><p>Dự đoán kết quả, theo dõi biến và khám phá cách Python thực hiện vòng lặp.</p><p class="muted">Em sẽ dự đoán, thực hiện từng bước, quan sát kết quả và sửa một lỗi trong câu lệnh.</p><div class="actions">${btn('begin','Bắt đầu khám phá →')}</div></div><div class="hero-art"><div class="terminal-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:auto">Python · Từng bước</span></div><div class="terminal-line">S = <span class="orange-text">0</span></div><div class="terminal-line"><span class="blue-text">for</span> k <span class="blue-text">in</span> <span class="green-text">range</span>(1, 5):</div><div class="terminal-line">    S = S + k</div><div class="hero-numbers"><div class="hero-number">k = 1</div><div class="hero-number">k = 2</div><div class="hero-number">k = 3</div><div class="hero-number">k = 4</div><div class="hero-number last">5 ✕</div></div><p class="hero-note">Quan sát các giá trị từng lượt trước khi rút ra kết luận.</p></div></div>`;}
+function predictionScreen(){const p=state.predict;return `<div class="card pad screen-enter">${header('NHIỆM VỤ 1 / 6','EM DỰ ĐOÁN ĐƯỢC KHÔNG?','Quan sát chương trình sau và dự đoán kết quả trước khi chạy.')}<div class="task-grid"><div>${shortCode()}<p class="muted" style="margin-top:14px">Lúc này ứng dụng chỉ lưu dự đoán của em, chưa cho biết đúng hay chưa đúng.</p></div><div><div class="question"><label class="question-label" for="predictCount">1. Vòng lặp thực hiện bao nhiêu lần?</label><input id="predictCount" class="input" inputmode="numeric" type="number" min="0" max="10" step="1" placeholder="Số lượt lặp dự đoán" value="${esc(p.count)}"></div><div class="question"><div class="question-label">2. Biến k lần lượt nhận những giá trị nào?</div>${radioOptions('predictSequence',QUESTIONS.predictSequences,p.sequence)}</div><div class="question"><label class="question-label" for="predictSum">3. Giá trị cuối cùng của S là bao nhiêu?</label><input id="predictSum" class="input" inputmode="numeric" type="number" min="0" max="45" step="1" placeholder="Tổng S dự đoán" value="${esc(p.sum)}"></div>${message(p.message,p.tone)}</div></div><div class="actions right">${btn('savePrediction','Lưu dự đoán →')}</div></div>`;}
+function tilesHTML(run){
+  const tiles=run.values.map((v,i)=>{
+    const isCurrent=!run.done&&i===run.index-1;
+    const className=isCurrent?'current':i<run.index?'done':'';
+    const desc=isCurrent?'Đang xét':i<run.index?'Đã duyệt':'Chưa duyệt';
+    return `<div class="number-tile ${className}" title="${desc}: ${v}"><span>${v}</span><small>${desc}</small></div>`;
+  }).join('');
+  return `<div class="value-range" aria-label="Dãy giá trị range">${tiles}<div class="number-tile excluded" title="Cận cuối không được duyệt"><span>${run.to}</span><small>Cận cuối ✕</small></div></div>`;
+}
+function runPanel(run,owner,opts={}){
+  const isBusy=activeTimer!==null;
+  const last=run.history[run.history.length-1];
+  const ended=run.done;
+  const calc=last?`${last.before} + ${last.k} = ${last.after}`:'Chưa thực hiện phép cộng';
+  const status=ended?(run.values.length===0?MESSAGES.empty:`Vòng lặp đã kết thúc. Tổng cuối cùng S = ${run.S}.`):(last?`Đang thực hiện lượt ${run.index}: k = ${run.k}.`:MESSAGES.start);
+  const history=run.history.length?run.history.map(r=>`<tr><td>${r.turn}</td><td>${r.k}</td><td>${r.before}</td><td>${r.before} + ${r.k} = ${r.after}</td><td><strong>${r.after}</strong></td></tr>`).join(''):`<tr><td colspan="5" class="empty-cell">Chưa có lượt nào. Hãy nhấn “Bước tiếp”.</td></tr>`;
+  return `<div class="sim-grid"><div class="sim-side"><div>${codeHTML(run,!!last)}</div><div class="card sim-card" style="margin-top:16px"><p class="sim-title">CÁC GIÁ TRỊ ĐANG ĐƯỢC KIỂM TRA</p>${tilesHTML(run)}<p class="muted" style="font-size:15px;margin:14px 0 0">Giá trị cận cuối không được lấy.</p></div></div><div class="sim-side"><div class="card sim-card"><div class="vars"><div class="var-box"><div class="var-name">Biến chạy k</div><div class="var-number">${run.k===null?'—':run.k}</div><div class="var-sub">${run.k===null?'Chưa nhận giá trị':(ended?'Giá trị cuối đã duyệt':'Giá trị hiện tại')}</div></div><div class="var-box sum"><div class="var-name">Biến tổng S</div><div class="var-number">${run.S}</div><div class="var-sub">${ended?'Tổng cuối cùng':'Tổng tích lũy'}</div></div></div><div class="calc-bar" aria-label="Phép tính lượt hiện tại">${esc(calc)}</div><div class="status-strip"><span>Lượt lặp hiện tại: <strong>${run.index}/${run.values.length}</strong></span><span class="pill">${ended?'Đã kết thúc':'Đang khám phá'}</span></div><p class="sim-title">LỊCH SỬ THỰC HIỆN</p><div class="history"><table><thead><tr><th>Lượt</th><th>Giá trị k</th><th>S trước</th><th>Phép tính</th><th>S sau</th></tr></thead><tbody>${history}</tbody></table></div>${message(status,ended&&run.values.length?'good':ended?'warn':'info')}<div class="actions">${btn(`${owner}Step`,'Bước tiếp','primary',ended||isBusy)}${btn(`${owner}All`,'Chạy hết','secondary',ended||isBusy)}${btn(`${owner}Restart`,'Chạy lại','quiet',isBusy)}</div></div></div></div>`;
+}
+function traceScreen(){return `<div class="screen-enter">${header('NHIỆM VỤ 2 / 6','THEO DẤU VÒNG LẶP','Nhấn Bước tiếp để quan sát chương trình thực hiện từng lượt.')}${runPanel(state.trace,'trace')}${state.trace.done?`<div class="actions right">${btn('toLab','Đối chiếu dự đoán →','good')}</div>`:''}</div>`;}
+function compareBlock(){
+  const p=state.predict;
+  const correct={count:'4',sequence:'a',sum:'10'};
+  const items=[
+    {name:'Số lượt lặp',own:p.count,right:'4',match:p.count===correct.count,hint:'Hãy đếm những giá trị mà biến k thực sự nhận.'},
+    {name:'Dãy giá trị k',own:QUESTIONS.predictSequences.find(x=>x.id===p.sequence)?.text.slice(3)||'—',right:'1, 2, 3, 4',match:p.sequence==='a',hint:'Hãy quan sát giá trị đầu tiên và giá trị cuối cùng được duyệt.'},
+    {name:'Tổng cuối cùng S',own:p.sum,right:'10',match:p.sum===correct.sum,hint:'Hãy theo dõi S trước và sau từng lượt lặp.'}
+  ];
+  return `<div class="result-compare">${items.map(i=>`<div class="compare-card ${i.match?'right':'wrong'}"><div class="meta">${i.name} ${i.match?'✓':'· Cần xem lại'}</div><div class="compare-values"><div>Em đã dự đoán<strong>${esc(i.own)}</strong></div><div>Kết quả thực tế<strong>${esc(i.right)}</strong></div></div><p class="muted" style="font-size:14px;margin:10px 0 0">${esc(i.match?MESSAGES.success:i.hint)}</p></div>`).join('')}</div>`;
+}
+function labConfigHTML(){
+  const lab=state.lab;
+  const lockInputs=!!(lab.run&&!lab.run.done)||activeTimer!==null;
+  const locked=lockInputs?'disabled':'';
+  return `<div class="lab-config"><div class="question-label" style="margin-bottom:9px">Nếu thay đổi giới hạn của range(), số lần lặp và tổng S sẽ thay đổi ra sao?</div><div class="lab-setup"><div><div class="compact-tag">Chọn dạng range()</div><div class="options" style="margin-top:7px"><label class="select-card"><input name="labMode" type="radio" value="one" ${locked} ${lab.mode==='one'?'checked':''}><span><code>range(n)</code></span></label><label class="select-card"><input name="labMode" type="radio" value="two" ${locked} ${lab.mode==='two'?'checked':''}><span><code>range(start, stop)</code></span></label></div><p class="muted" style="font-size:15px;margin-top:9px">Chọn các giá trị nguyên từ 0 đến 10.</p></div><div><div class="compact-tag">Tham số của vòng lặp</div><div class="lab-params">${lab.mode==='one'?`<div class="field"><label for="labN">Giá trị n</label><input class="input small" id="labN" ${locked} inputmode="numeric" type="number" step="1" min="0" max="10" value="${esc(lab.n)}"></div>`:`<div class="field"><label for="labStart">Giá trị start</label><input class="input small" id="labStart" ${locked} inputmode="numeric" type="number" step="1" min="0" max="10" value="${esc(lab.start)}"></div><div class="field"><label for="labStop">Giá trị stop</label><input class="input small" id="labStop" ${locked} inputmode="numeric" type="number" step="1" min="0" max="10" value="${esc(lab.stop)}"></div>`}</div><div class="actions" style="margin-top:12px">${btn('labValidate','Kiểm tra giá trị','secondary',lockInputs)}</div></div></div><div class="lab-setup" style="margin-top:15px"><div class="field"><label for="labPredCount">Hãy thử dự đoán số lượt lặp mới</label><input class="input" id="labPredCount" ${locked} type="number" inputmode="numeric" step="1" min="0" max="10" placeholder="Số lượt lặp dự đoán" value="${esc(lab.predCount)}"></div><div class="field"><label for="labPredSum">Hãy thử dự đoán tổng mới</label><input class="input" id="labPredSum" ${locked} type="number" inputmode="numeric" step="1" min="0" max="45" placeholder="Tổng S dự đoán" value="${esc(lab.predSum)}"></div></div>${message(lab.validation,lab.tone)}<div class="actions">${btn('labStart','Bắt đầu thử →','primary',lockInputs)}</div></div>`;
+}
+function labScreen(){
+  const lab=state.lab;
+  const labResult=lab.run&&lab.run.done?`<div class="feedback ${lab.run.values.length?'good':'warn'}">${lab.run.values.length?`Kết quả lượt thử: ${lab.run.values.length} lượt, S = ${lab.run.S}.`:MESSAGES.empty} Em dự đoán ${esc(lab.trialPredCount)} lượt và S = ${esc(lab.trialPredSum)}. ${Number(lab.trialPredCount)===lab.run.values.length&&Number(lab.trialPredSum)===lab.run.S?'Chính xác! Dự đoán của em trùng với kết quả chương trình.':'Dự đoán chưa khớp. Hãy xem lại các lượt lặp trong bảng theo dõi.'}</div>`:'';
+  return `<div class="screen-enter">${header('NHIỆM VỤ 3 / 6','THỬ THAY ĐỔI RANGE()','CÙNG KIỂM TRA DỰ ĐOÁN BAN ĐẦU')}${compareBlock()}${labConfigHTML()}${lab.run?`${runPanel(lab.run,'lab')}${labResult}`:''}<div class="actions right">${lab.completed?btn('toDebug','Đến thử thách sửa lỗi →','good'): `<span class="muted" style="font-size:16px">Hãy hoàn thành ít nhất một lượt thử với tham số mới để tiếp tục.</span>`}</div></div>`;
+}
+function debugScreen(){
+ const d=state.debug;
+ return `<div class="screen-enter card pad">${header('NHIỆM VỤ 4 / 6','EM LÀ THÁM TỬ LỖI','Một bạn muốn tính tổng các số từ 1 đến 5 nhưng lại sử dụng range(1, 5).')}<div class="card sim-card" style="box-shadow:none;background:#f7faff"><h3>Bạn ấy đã bỏ sót số nào?</h3><p>Chương trình chỉ cộng được <strong>1 + 2 + 3 + 4</strong>.</p><p class="lead" style="margin-bottom:4px">Hãy chọn cách sửa để vòng lặp cộng được cả số 5.</p></div><div class="debug-options" style="margin-top:17px">${QUESTIONS.repair.map(o=>`<label class="select-card"><input type="radio" name="fixChoice" value="${o.id}" ${o.id===d.choice?'checked':''} ${d.checked?'disabled':''}><span>${esc(o.text)}</span></label>`).join('')}</div>${message(d.message,d.tone)}<div class="actions">${btn('checkFix','Kiểm tra cách sửa','primary',d.checked)}${d.checked&&!d.verified&&!d.run?btn('verifyFix','Kiểm chứng bằng mô phỏng','secondary'):''}</div>${d.run?`<div style="margin-top:24px">${runPanel(d.run,'debug')}</div>`:''}${d.verified?`<div class="feedback good">Đã thực hiện 5 lượt. Tổng S = 15.</div><div class="actions right">${btn('toQuiz','Đến câu hỏi củng cố →','good')}</div>`:''}</div>`;
+}
+function quizScreen(){const q=state.quiz;return `<div class="card pad screen-enter">${header('NHIỆM VỤ 5 / 6','THỬ THÁCH CUỐI: EM ĐÃ HIỂU CHƯA?','Hãy giải quyết một tình huống mới bằng kiến thức vừa khám phá.')}<div class="twocol"><div class="question"><div class="question-label">1. Muốn k lần lượt nhận các giá trị từ 0 đến 9, em chọn lệnh nào?</div>${radioOptions('quizFirst',QUESTIONS.review,q.first)}</div><div class="question"><div class="question-label">2. Nếu S bắt đầu bằng 0 và cộng từng giá trị k, tổng cuối cùng bằng bao nhiêu?</div>${radioOptions('quizSecond',['36','45','55'].map(n=>({id:n,text:n})),q.second)}</div></div>${message(q.message,q.tone)}<div class="actions right">${btn('quizCheck','Kiểm tra đáp án','primary',q.passed)}${!q.passed&&q.errors?btn('quizRetry','Thử lại','secondary'):''}${q.passed?btn('toComplete','Xem kết luận →','good'):''}</div></div>`;}
+function completeScreen(){
+  const texts=['Lệnh for thực hiện khối lệnh lần lượt theo các giá trị được duyệt.','range(n) tạo các giá trị từ 0 đến n − 1 khi n là số nguyên dương.','range(start, stop) lấy giá trị từ start đến trước stop, với bước tăng mặc định bằng 1.','Mỗi lần lặp có thể làm thay đổi giá trị của các biến trong chương trình.'];
+  return `<div class="card pad screen-enter">${header('NHIỆM VỤ 6 / 6','CHÚC MỪNG! EM ĐÃ KHÁM PHÁ VÒNG LẶP FOR','Em đã hoàn thành hành trình dự đoán – quan sát – thử nghiệm – sửa lỗi.')}<div class="summary-grid">${texts.map((t,i)=>`<div class="conclusion"><span class="conclusion-icon">✓</span><div><div class="compact-tag" style="margin-bottom:6px">Kiến thức ${i+1}</div>${esc(t)}</div></div>`).join('')}</div><div class="feedback good" style="font-size:21px;margin-top:22px">Hãy thử giải thích một vòng lặp mới mà không cần xem trước kết quả.</div><div class="actions right">${btn('restartAll','Làm lại nhiệm vụ','secondary')}${btn('goHome','Về trang đầu','primary')}</div></div>`;
+}
+function render(scroll=false){
+ progressUpdate();
+ const views={home:homeScreen,predict:predictionScreen,trace:traceScreen,lab:labScreen,debug:debugScreen,quiz:quizScreen,complete:completeScreen};
+ appEl.innerHTML=views[state.screen]();
+ renderModal();
+ if(scroll) window.scrollTo({top:0,behavior:'instant'});
+}
+function showNote(text,tone='warn',target){
+ if(target==='predict'){state.predict.message=text;state.predict.tone=tone;}
+ if(target==='lab'){state.lab.validation=text;state.lab.tone=tone;}
+ if(target==='debug'){state.debug.message=text;state.debug.tone=tone;}
+ if(target==='quiz'){state.quiz.message=text;state.quiz.tone=tone;}
+ render();
+}
+function validInteger(value,min,max){
+ const raw=String(value).trim();
+ if(raw==='') return {ok:false,reason:MESSAGES.emptyField};
+ if(!/^-?\d+$/.test(raw)) return {ok:false,reason:MESSAGES.nonInteger};
+ const n=Number(raw);
+ if(!Number.isSafeInteger(n)) return {ok:false,reason:MESSAGES.nonInteger};
+ if(n<min||n>max) return {ok:false,reason:min===0&&max===10?MESSAGES.outOfBounds:`Hãy nhập số nguyên từ ${min} đến ${max}.`};
+ return {ok:true,value:n};
+}
+function validatePrediction(){
+ const p=state.predict;
+ if(!p.count.trim()||!p.sequence||!p.sum.trim()){showNote(MESSAGES.missingPrediction,'warn','predict');return;}
+ const count=validInteger(p.count,0,10),sum=validInteger(p.sum,0,45);
+ if(!count.ok||!sum.ok){showNote(!count.ok?count.reason:sum.reason,'warn','predict');return;}
+ state.trace=makeRun('two',null,1,5);state.predict.message=MESSAGES.saved;state.predict.tone='good';state.screen='trace';render(true);
+}
+function getRun(owner){return owner==='trace'?state.trace:owner==='lab'?state.lab.run:state.debug.run;}
+function markDone(owner){
+ if(owner==='lab'&&state.lab.run&&state.lab.run.done){state.lab.completed=state.lab.lastConfig!=='two:1:5';state.lab.attempted=true;}
+ if(owner==='debug'&&state.debug.run&&state.debug.run.done){state.debug.verified=state.debug.run.S===15 && state.debug.run.index===5;}
+}
+function doStep(owner){
+ if(activeTimer!==null) return;
+ const r=getRun(owner);if(!r)return;
+ stepRun(r);markDone(owner);render();
+}
+function runAll(owner){
+ const r=getRun(owner);if(!r||r.done||activeTimer!==null)return;
+ const duration=state.motionReduced?60:480;
+ activeTimer=setInterval(()=>{
+   if(!r||r.done){cleanTimer();markDone(owner);render();return;}
+   stepRun(r);
+   if(r.done){cleanTimer();markDone(owner);}
+   render();
+ },duration);
+ render();
+}
+function restartRun(owner){
+ cleanTimer();
+ if(owner==='trace') state.trace=makeRun('two',null,1,5);
+ if(owner==='lab'&&state.lab.run){const r=state.lab.run;state.lab.run=makeRun(r.mode,r.n,r.start,r.stop);state.lab.completed=false;}
+ if(owner==='debug'&&state.debug.run){state.debug.run=makeRun('two',null,1,6);state.debug.verified=false;}
+ render();
+}
+function getLabValues(){
+ const l=state.lab;
+ if(l.mode==='one'){
+   const n=validInteger(l.n,0,10);return n.ok?{ok:true,n:n.value,from:0,to:n.value,config:`one:${n.value}`}:{ok:false,error:n.reason};
+ }
+ const s=validInteger(l.start,0,10),t=validInteger(l.stop,0,10);
+ if(!s.ok||!t.ok)return {ok:false,error:!s.ok?s.reason:t.reason};
+ return {ok:true,start:s.value,stop:t.value,from:s.value,to:t.value,config:`two:${s.value}:${t.value}`};
+}
+function labValidate(){
+ const v=getLabValues();if(!v.ok){showNote(v.error,'warn','lab');return;}
+ state.lab.validation=`Tham số hợp lệ: ${state.lab.mode==='one'?`range(${v.n})`:`range(${v.start}, ${v.stop})`}. Hãy nhập dự đoán rồi chọn “Bắt đầu thử”.`;
+ state.lab.tone='good';render();
+}
+function labStart(){
+ const l=state.lab;const v=getLabValues();
+ if(!v.ok){showNote(v.error,'warn','lab');return;}
+ const c=validInteger(l.predCount,0,10),s=validInteger(l.predSum,0,45);
+ if(!c.ok||!s.ok){showNote(!c.ok?c.reason:s.reason,'warn','lab');return;}
+ if(v.config==='two:1:5'){showNote('Hãy thay đổi ít nhất một tham số so với range(1, 5) để thử nghiệm mới.','warn','lab');return;}
+ cleanTimer();l.run=l.mode==='one'?makeRun('one',v.n,null,null):makeRun('two',null,v.start,v.stop);
+ l.lastConfig=v.config;l.trialPredCount=l.predCount;l.trialPredSum=l.predSum;l.completed=false;l.attempted=false;
+ l.validation='Đã lưu dự đoán của lượt thử. Hãy nhấn “Bước tiếp” hoặc “Chạy hết” để kiểm chứng.';l.tone='good';
+ if(l.run.done){markDone('lab');l.validation=MESSAGES.empty;l.tone='warn';}
+ render();
+}
+function checkFix(){
+ const d=state.debug;
+ if(!d.choice){showNote('Hãy chọn một cách sửa trước khi kiểm tra.','warn','debug');return;}
+ if(d.choice==='b'){d.checked=true;showNote(MESSAGES.rightFix,'good','debug');return;}
+ d.errors++;showNote(d.errors>=2?`${MESSAGES.wrongFix} ${MESSAGES.hintFix}`:MESSAGES.wrongFix,'warn','debug');
+}
+function verifyFix(){
+ if(!state.debug.checked)return;
+ state.debug.run=makeRun('two',null,1,6);
+ state.debug.verified=false;
+ state.debug.message='Hãy quan sát năm lượt lặp để kiểm chứng cách sửa.';state.debug.tone='good';
+ state.debug.run && render();
+ // Việc kiểm chứng được thực hiện khi người học bấm Bước tiếp hoặc Chạy hết.
+}
+function checkQuiz(){
+ const q=state.quiz;
+ if(!q.first||!q.second){showNote('Em hãy trả lời đủ cả hai câu trước khi kiểm tra.','warn','quiz');return;}
+ if(q.first==='b'&&q.second==='45'){q.passed=true;showNote(MESSAGES.rightReview,'good','quiz');return;}
+ q.errors++;
+ let explain=MESSAGES.wrongReview;
+ if(q.first==='a') explain+=' range(9) chỉ duyệt các giá trị từ 0 đến 8. Em còn thiếu giá trị nào?';
+ if(q.first==='c') explain+=' Cách này không duyệt giá trị 0. Em hãy kiểm tra yêu cầu về dãy giá trị k.';
+ if(q.second!=='45') explain+=' Hãy tính lần lượt các giá trị k từ 0 đến 9 và kiểm tra kết quả.';
+ showNote(explain,'warn','quiz');
+}
+function changeScreen(screen){cleanTimer();state.screen=screen;render(true);}
+function handleAction(action){
+ if(action==='begin'){changeScreen('predict');return;}
+ if(action==='savePrediction'){validatePrediction();return;}
+ if(action==='toLab'&&state.trace.done){changeScreen('lab');return;}
+ if(action==='labValidate'){labValidate();return;}
+ if(action==='labStart'){labStart();return;}
+ if(action==='toDebug'&&state.lab.completed){changeScreen('debug');return;}
+ if(action==='checkFix'){checkFix();return;}
+ if(action==='verifyFix'){verifyFix();return;}
+ if(action==='toQuiz'&&state.debug.verified){changeScreen('quiz');return;}
+ if(action==='quizCheck'){checkQuiz();return;}
+ if(action==='quizRetry'){state.quiz.first='';state.quiz.second='';state.quiz.message='';render();return;}
+ if(action==='toComplete'&&state.quiz.passed){changeScreen('complete');return;}
+ if(action==='restartAll'||action==='goHome'){state.confirm=action;renderModal();return;}
+ for(const owner of ['trace','lab','debug']){
+   if(action===`${owner}Step`){doStep(owner);return;}
+   if(action===`${owner}All`){runAll(owner);return;}
+   if(action===`${owner}Restart`){restartRun(owner);return;}
+ }
+}
+function renderModal(){
+ if(!state.confirm){modalHost.innerHTML='';return;}
+ modalHost.innerHTML=`<div class="modal-cover" role="presentation"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalHeading"><h2 id="modalHeading">Bắt đầu lại?</h2><p class="lead">Em muốn bắt đầu lại? Các kết quả hiện tại sẽ được đặt lại.</p><div class="actions right">${btn('cancelConfirm','Tiếp tục học','secondary')}${btn('confirmReset','Bắt đầu lại','primary')}</div></div></div>`;
+}
+function handleConfirm(action){
+ if(action==='cancelConfirm'){state.confirm=null;renderModal();return;}
+ if(action==='confirmReset'){
+   const target=state.confirm==='goHome'?'home':'predict';
+   cleanTimer();state=newState(target);render(true);
+ }
+}
+appEl.addEventListener('click',event=>{
+ const el=event.target.closest('button[data-action]');
+ if(!el||el.disabled)return;
+ handleAction(el.dataset.action);
+});
+modalHost.addEventListener('click',event=>{
+ const el=event.target.closest('button[data-action]');if(!el||el.disabled)return;handleConfirm(el.dataset.action);
+});
+motionBtn.addEventListener('click',()=>{state.motionReduced=!state.motionReduced;progressUpdate();});
+appEl.addEventListener('input',event=>{
+ const el=event.target,id=el.id;
+ if(state.screen==='predict'){
+   if(id==='predictCount')state.predict.count=el.value;
+   if(id==='predictSum')state.predict.sum=el.value;
+ }
+ if(state.screen==='lab'){
+   const mapping={labN:'n',labStart:'start',labStop:'stop',labPredCount:'predCount',labPredSum:'predSum'};
+   if(mapping[id]){state.lab[mapping[id]]=el.value;state.lab.validation='';
+     if(['labN','labStart','labStop'].includes(id) && state.lab.run && state.lab.run.done){state.lab.run=null;state.lab.completed=false;}
+   }
+ }
+});
+appEl.addEventListener('change',event=>{
+ const el=event.target;
+ if(state.screen==='predict'&&el.name==='predictSequence')state.predict.sequence=el.value;
+ if(state.screen==='lab'&&el.name==='labMode'){
+   cleanTimer();state.lab.mode=el.value;state.lab.run=null;state.lab.completed=false;state.lab.validation='';render();
+ }
+ if(state.screen==='debug'&&el.name==='fixChoice'){state.debug.choice=el.value;state.debug.message='';state.debug.tone='';render();}
+ if(state.screen==='quiz'){
+   if(el.name==='quizFirst')state.quiz.first=el.value;
+   if(el.name==='quizSecond')state.quiz.second=el.value;
+   state.quiz.message='';state.quiz.tone='';render();
+ }
+});
+render();
+</script>
+</body>
+</html>
